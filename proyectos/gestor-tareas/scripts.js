@@ -9,7 +9,7 @@ let tareas = [];
 if (textoGuardado !== null) {
     tareas = JSON.parse(textoGuardado);
 }
-// suma para el ID
+//  Calcula el próximo id a partir de las tareas recuperadas.
 let siguienteId = 1;
 for (const tarea of tareas) {
     if (tarea.id >= siguienteId) {
