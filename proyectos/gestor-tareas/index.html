@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis tareas de hoy</title>
+    <link rel= "stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Tareas de mama</h1>    
+    </header>
+    <main>
+        <section class="tareas">
+            <h2> Mis tareas insanas</h2>
+            <form>
+                <p>Escribe al menos 5 caracteres e incluye algo distinto de espacios</p>
+                <label for="texto-tarea">«Nueva tarea»</label>
+                <div class="entrada-tarea">
+                <input type="text" id="texto-tarea" name="Descripcion" required minlength="5" pattern=".*\S.*">
+                <button type="submit">Añadir nueva tarea pendiente</button>
+                </div>
+            </form>
+            <input type="button" id="ver-todas" value = "todas">
+            <input type="button" id="ver-pendientes" value="pendientes">
+            <ul class="lista-tareas">
+            </ul>
+        </section>
+        <section class="instrucciones tareas">
+            <h2>Como usare este gestor??</h2>
+                <ul>
+                    <li>Revisar las tareas</li>
+                    <li>Marcarlas como listas</li>
+                </ul>
+            <p>«Nota: revisar mis tareas cada mañana»</p>
+            <p>Observe las listas , completelas y finaliza el trabajo</p>
+        </section>
+    </main>
+    <footer>
+        <p>Proyecto que tiene como objetivo mejorar mis habilidades Programadoras</p>
+    </footer>
+    <script type="module" src="scripts.js"></script>
+</body>
+</html>
