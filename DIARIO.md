@@ -359,6 +359,38 @@ Una entrada por sesión real. Si practicas varias veces el mismo día, usa núme
 
 ---
 
+## 2026-12-17 — Persistencia integrada, Git/GitHub y primeras consultas HTTP
+
+- Cierre solicitado por alumno; tiempo real no medido. Guía 016 completada con ayuda por objetivo funcional, once sesiones numeradas completadas. Etapa 5 en práctica; etapa 4 funcional completada con ayuda, autonomía sigue en consolidación.
+- Alumno conectó guardado a completar/eliminar con guía. Intentos: guardarEstado redundante, llamada residual que interrumpía submit, doble splice y botón pendientes_tareas invocado como función. Correcciones hechas por alumno tras revisión; incremento/vaciado retirados de eliminación.
+- Pruebas reportadas: añadir/completar/eliminar sobreviven recarga, filtro Pendientes funciona; ids 1/2 tras recuperación y después [1,3,4,5] sin repetir; primera visita y lista vacía funcionan en normal/incógnito. No pruebas de navegador ejecutadas por asistente.
+- Contador añadido con mucha ayuda: length usado como función o sobre función, falta de argumento, variables numéricas ejecutadas y ubicación errónea dentro de submit. Revisión de capturas y código corrigió aceptación prematura del asistente. Código final revisado: cálculo y textContent dentro de actualizarVista, guardado de array tras todas las mutaciones. Resultado corregido reportado; derivación desde completada explicada. Respondió 1 pendiente para 4 tareas/3 completadas y distinguió guardar estado/actualizar vista en términos generales.
+- Git/GitHub: inicialmente equiparó Git con nube; tras explicación distinguió commit local de remoto y envío conjunto. Ejecutó init/status/add/commit/diff/log, corrigió --oneline y aprendió q para visor. Dos commits comprobados en historial local: 1d85b94 y ee53dae. Salida compartida confirma push a origin/main y seguimiento configurado, captura GitHub muestra dos commits y reporte final árbol limpio/sincronizado. Experiencia previa con GitHub reportada; ajustar ritmo mediante retos.
+- Remoto del proyecto: https://github.com/elbryan123blxd-ai/practica-fullstack-desde-cero.git. No confundir repositorio remoto con despliegue ni localStorage con archivos versionados. Documentos de este cierre editados por asistente; sin commit/push automático.
+- HTTP en consola: captura fetch /todos/1 con Promise fulfilled y Response 200/ok true. Transcribió await fetch y await respuesta.json; consultó propiedades tras pistas. Para /todos/2 escribió petición y lectura correctas, luego consultó title con orientación. Para /todos/3 mostró title = 'fugiat veniam minus'; no se transcribieron las dos instrucciones previas. Explicación de undefined tras declaración const.
+- Comprensión de API: confundió enviar/crear datos con consultar; preguntó origen de títulos. Se aclaró que JSONPlaceholder ya contiene datos ficticios, GET pide información y .title lee el objeto local sin nueva petición. Cambió ruta /2 a /3 correctamente. await, promesas, Response frente al cuerpo y acceso a propiedades siguen en práctica; no declarar dominio independiente.
+- Prueba propuesta /todos/999999 con status/ok NO realizada antes de parar. Próximo paso: guía 017, comparar éxito/404, comprobar ok y luego función async/manejo de error; carga/éxito/error e integración gradual pendientes. Sin cambios HTTP en archivos del gestor.
+- Estimación solicitada: global alrededor del 35%, rango orientativo 30–40%, por funcionalidad DOM/persistencia y primeras evidencias Git/HTTP; no porcentaje exacto de dominio ni de tiempo. Etapas 6–9 aún pendientes de implementación.
+
+---
+
+## 2026-12-18 — Cierre de guía 017: carga HTTP en DOM y POST
+
+- Usuario solicitó guardar estado y estimaciones. Fecha local comprobada con PowerShell; tiempo real no medido. Guía 017 completada con ayuda, doce sesiones numeradas completadas. Etapa 5 continúa en práctica, próxima 018 preparada pendiente.
+- GET: comparó 200/true y 404/false; se autocorrigió al consultar respuesta anterior. Usó condición por status y después ok sin comparación redundante; predijo else para 500. Reconoce que leer title no repite petición.
+- Await/promesas necesitaron explicación repetida: no guardar/iniciar sino esperar resultado; predijo que console.log(promesa) no espera. Async inicialmente escrito async() dentro de función; corregido. Distinguió declarar y llamar tras indicaciones.
+- Errores corregidos con ayuda: variable sin const, respuesta.ok.json() sobre booleano, función indexada en vez de respuesta.status, fetch fuera de try, selector sin #, textContent llamado como función y variable del if usada desde else. Usuario escribió correcciones; asistente revisó archivos estáticamente. Intento antiguo preservado comentado, sin sobrescribir ejercicios.
+- GET remoto con carga previa y título/error en párrafo añadido bajo h1. Alumno reportó éxito, 404 y fallo de red en DOM; captura previa muestra Response/título. No pruebas de navegador del asistente. Función cargarTarea(id) concatenada y llamada con 4 lograda con menos pistas; predicción correcta de mensaje para id inexistente con corrección del número exacto de URL.
+- POST: relación explicada con SQL INSERT frente a HTTP POST y CREATE TABLE. Objeto newTask correcto tras orientación sobre completed:false y sintaxis objeto. Errores de await, application/json, paréntesis/opciones fetch, console.log en objeto y nombres corregidos con instrucciones explícitas.
+- Captura confirma POST 201 y objeto {title:'Practicar POST', completed:false,id:201}. API aporta id; stringify convierte datos enviados, json interpreta respuesta. Diferencia necesitó aclaración y luego identificó segunda operación para lectura. newTask no consultable directamente en consola por ámbito de módulo; explicado.
+- Else de POST implementado, sin prueba HTTP no exitosa. Try inicialmente excluía fetch; movido por alumno con guía. Reportó catch «No pudimos completar el envio» para .invalid y objeto creado después de restaurar URL. Archivo final revisado con URL válida, GET cargarTarea(4), POST con JSON y try/if/else/catch.
+- JSONPlaceholder no persiste escritura real. POST muestra datos solo en consola; GET muestra título en párrafo. No se conectan respuestas con array local. LocalStorage de intento POST comentado, no equivale a persistencia del servidor. Se aclaró favicon 404 separado.
+- Pendientes: PATCH, DELETE, .gitignore (no encontrado), reto breve de autonomía en parámetros/retorno/alcance/mutación/casos incorrectos y Cancelar/cero histórico. No hace falta reiniciar fundamentos ni declarar todo JavaScript dominado.
+- Estimación pedagógica: alrededor del 40% global; alrededor del 85% de cobertura de base JavaScript previa a React (fundamentos + DOM/persistencia + asincronía), no todo lenguaje ni autonomía ni tiempo restante. Referencia anterior de solo etapa 3 tiene otro alcance.
+- Documentos guardados localmente por asistente, sin commit/push; historial anterior conservado. Próximo primer paso: identificar actualización de completed en tarea existente y escribir intento PATCH según guía 018.
+
+---
+
 ## Plantilla para copiar al terminar una práctica
 
 ```text

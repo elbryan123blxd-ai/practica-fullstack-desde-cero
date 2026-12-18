@@ -18,6 +18,7 @@ for (const tarea of tareas) {
 }
 let filtroActivo = "todas";
 // 2. SELECCIÓN DE ELEMENTOS HTML
+const estadoCarga = document.querySelector("#estado-carga")
 const titulo = document.querySelector("h1");
 const entrada = document.querySelector("#texto-tarea");
 const formulario = document.querySelector("form");
@@ -134,5 +135,109 @@ pendientes_tareas.addEventListener("click", function() {
     filtroActivo = "pendientes";
     actualizarVista();
 });
+
 actualizarVista();
+
+// FUNCIONES HTTP
+/*
+const respuestaValida = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+
+if (respuestaValida.ok === true) {
+    const datosTarea = await respuestaValida.json();
+    console.log(datosTarea.title);
+} else {
+    console.log("La petición no fue exitosa");
+
+    
+} 
+*/ 
+async function cargarTarea(id) {
+    try{
+        estadoCarga.textContent = "cargando....."
+        const respuesta = await fetch("https://jsonplaceholder.typicode.com/todos/" + (id));
+        console.log(respuesta.status);
+        if(respuesta.ok){
+            const datos_tarea = await respuesta.json();
+            console.log(datos_tarea.title);
+            console.log(estadoCarga.textContent = datos_tarea.title)
+
+        } else {
+            estadoCarga.textContent = "No pudimos cargar la tarea";
+        }
+    } catch(error){
+        estadoCarga.textContent = "No pudimos completar la carga";
+    }
+}
+cargarTarea(4)
+
+
+const newTask = {
+    title: "Practicar POST",
+    completed: false
+};
+try {
+const respuestaCreacion = await fetch(
+    "https://jsonplaceholder.typicode.com/todos", {
+    method: "POST",
+    headers: {
+        "Content-type": "application/json"
+    },
+    body: JSON.stringify(newTask)
+
+    } 
+);
+console.log(respuestaCreacion.status);
+// localStorage.setItem("datosTask", newTask)
+    if(respuestaCreacion.ok){
+        const tareaCreada = await respuestaCreacion.json();
+        console.log(tareaCreada);   
+    } else {
+        console.log("No pudimos crear la tarea");
+    }
+} catch {
+    console.log("No pudimos completar el envio");   
+}
+
+// solicitar una actualizacion al status de la tarea 4
+const cambiodeTarea = {
+    title: "mira mi nuevo titulo"
+};
+try{
+const respuestaActualizada = await fetch(
+    "https://jsonplaceholder.typicode.com/todos/4", {
+        method: "PATCH",
+        headers: {
+            "Content-type" : "application/json"
+        },
+        body: JSON.stringify(cambiodeTarea)
+    }
+);
+console.log(respuestaActualizada.status)
+    if(respuestaActualizada.ok) {
+        const tareaActualizada = await respuestaActualizada.json()
+        console.log (tareaActualizada)
+    } else {
+        console.log("no pudimos cargar su tareiña :C")
+    }
+} catch {
+    console.log("No pudimos completar la actualización");
+}
+
+
+
+try{
+const respuestaEliminacion = await fetch(
+    "https://jsonplaceholder.typicode.com/todos/4", {
+        method: "DELETE",
+    }
+);
+console.log("ESTADO DELETE: " + respuestaEliminacion.status)
+    if(respuestaEliminacion.ok) {
+        console.log ("Solicitud de eliminación exitosa")
+    } else {
+        console.log("No pudimos completar la eliminación")
+    }
+} catch {
+    console.log("No pudimos completar la eliminacion");
+}
 

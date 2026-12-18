@@ -2,15 +2,17 @@
 
 Esta es una secuencia por competencias. No hay una fecha límite: algunas etapas necesitarán más sesiones que otras. Las sesiones se preparan progresivamente según tus intentos.
 
-## Estado actual — 2026-12-16
+## Estado actual — 2026-12-18
 
-- **Etapa activa: 4 — Navegador, DOM y persistencia local, en práctica.** Etapa 3 conserva consolidación pendiente.
+- **Etapa activa: 5 — Git, HTTP y asincronía, en práctica.** Etapa 4 completada con ayuda por su entrega funcional; autonomía de fundamentos/DOM/módulos sigue en consolidación.
 - Implementado con ayuda: formulario sin navegación, datos con ids, renderizado desde array, añadir/completar/eliminar y filtros Todas/Pendientes. actualizarVista respeta filtroActivo tras cambios de datos.
 - Evidencia: código del alumno revisado, capturas de filtrado sin borrar el array original y resultados finales reportados. No ejecución del asistente ni demostración independiente completa.
 - Organización realizada con ayuda; primer módulo conectado mediante export/import y type="module". Live Server utilizado. JSON y localStorage practicados; guardado al añadir y recuperación/renderizado inicial implementados. Captura muestra tarea recuperada tras recarga. Cálculo del próximo id desde ids recuperados revisado estáticamente; prueba final pendiente.
-- **Pendiente para cerrar etapa 4:** guardar también al completar y eliminar, comprobar ids tras recarga, lista vacía y ausencia de datos guardados, y variación integrada con menos ayuda. Organización y módulo básico ya permiten continuar; autonomía en esos conceptos sigue en consolidación.
-- Próxima guía: [016 — Consolidar persistencia](sesiones/016-consolidar-persistencia.md), pendiente. Guía 015 queda en práctica por consolidación. Diez sesiones numeradas completadas; sin nuevo porcentaje.
-- Etapas 5–9 pendientes. Los apartados siguientes conservan el historial con sus fechas; no describen todos el estado actual.
+- Actualización: guarda también al completar/eliminar; ids [1,3,4,5] reportados únicos y casos sin clave/lista vacía probados por alumno en normal/incógnito. Contador derivado en actualizarVista implementado con ayuda detallada y resultado final reportado correcto. Guía 016 completada con ayuda; no reto autónomo completo.
+- Git: dos commits locales, diff y preparación por archivo, remoto origin y primer push a GitHub demostrados por salidas/capturas; historial local comprobado al cierre. HTTP: GET a JSONPlaceholder, Promise/Response y await/json practicados en consola; acceso a propiedades reforzado. Sin integración de API al gestor.
+- Actualización del 2026-12-18: guía 017 completada con ayuda. GET parametrizado con async/await, ok y try/catch; estados de carga/éxito/error en párrafo DOM. Tres escenarios reportados probados: éxito, 404 y red inválida. POST con JSON mostró 201 y objeto creado en captura; fallo de red y recuperación reportados. Error HTTP del POST no probado. Datos remotos no sincronizados con gestor local; JSONPlaceholder simula escritura. Variación de id realizada con menos orientación.
+- Próxima guía: [018 — Actualizar una tarea con PATCH](sesiones/018-actualizar-tarea-patch.md), pendiente. Después DELETE, .gitignore y repaso breve de autonomía en fundamentos antes de React. Doce sesiones numeradas completadas; no contar POST aparte. Entrega funcional de carga conseguida, etapa 5 todavía en práctica.
+- **Avance global orientativo: alrededor del 40%. Base JavaScript previa a React: alrededor del 85% de cobertura práctica** (fundamentos, DOM/persistencia y asincronía; autonomía en consolidación). No es 85% de todo el lenguaje, medida exacta ni porcentaje de tiempo. Las estimaciones anteriores de solo etapa 3 tenían otro alcance. Etapas 6–9 pendientes. Los apartados siguientes son historial fechado.
 
 ## Seguimiento histórico — 2026-12-07
 

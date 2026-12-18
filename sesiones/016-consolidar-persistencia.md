@@ -1,6 +1,6 @@
 # Sesión 016 — Consolidar persistencia
 
-**Estado:** pendiente. Preparada el 2026-12-16 al cierre; no equivale a práctica realizada.
+**Estado:** completado con ayuda el 2026-12-17 por su objetivo funcional. Preparada el 2026-12-16. Autonomía pendiente de consolidación transversal.
 
 ## Objetivo observable
 
@@ -44,4 +44,8 @@ Crear varias tareas, dejar huecos eliminando una, recargar y añadir otra. Expli
 
 ## Cierre
 
-Actualizar memoria y diario según evidencia. No cerrar etapa 4 hasta verificar persistencia integrada y consolidación; revisar criterios de la ruta. Mantener repaso pendiente de etapa 3.
+Código revisado al cierre: guardado tras añadir/completar/eliminar; recuperación inicial, ids desde máximo existente y contador derivado dentro de actualizarVista. Alumno reportó persistencia de cambios y filtros, ids [1,3,4,5] sin duplicados y pruebas de primera visita/lista vacía en normal/incógnito. No ejecución del asistente.
+
+Variación del contador completada con orientación detallada, no independiente. Dificultades y ayuda: función guardarEstado redundante/llamada residual, doble splice, llamada a botón como función, confusión propiedad length/función, argumento omitido, contador dentro de submit antes de push. Corrigió personalmente con indicaciones y ejemplos explícitos. Asistente corrigió valoración prematura al ver capturas con contador desfasado. Tras explicación de datos derivados predijo correctamente 1 pendiente para 4 tareas/3 completadas.
+
+Etapa 4 cerrada por entrega funcional con ayuda; parámetros, ubicación de instrucciones, retornos, propiedades y diferencia datos/vista/almacenamiento seguirán en consolidación. Mantener repaso de etapa 3. Se inició Git y HTTP el mismo día; no atribuirles sesiones independientes completadas. Continuar con guía 017, pendiente.
